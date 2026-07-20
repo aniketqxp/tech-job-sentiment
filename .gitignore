@@ -10,6 +10,9 @@ venv/
 praw.ini
 *.env
 
+# Scraped Reddit data (not redistributed per ethics/ToS considerations)
+data/
+
 # OS
 .DS_Store
 Thumbs.db
