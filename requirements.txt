@@ -1,0 +1,8 @@
+requests
+nltk
+langdetect
+scikit-learn
+pandas
+matplotlib
+torch
+transformers
