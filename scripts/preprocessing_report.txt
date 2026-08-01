@@ -1,0 +1,10 @@
+Preprocessing pipeline report
+==============================
+
+Raw items loaded (posts + comments): 19165
+After bot/AutoModerator filter: 18155 (-1010)
+After removed/deleted/empty content filter: 17375 (-780)
+After ID-based dedup: 17375 (-0)
+After exact-text dedup: 16931 (-444)
+After language filter (English only): 16636 (-295)
+After empty-token filter: 16523 (-113)
