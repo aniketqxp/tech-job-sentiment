@@ -12,6 +12,13 @@ praw.ini
 
 # Scraped Reddit data (not redistributed per ethics/ToS considerations)
 data/
+scripts/all_posts.csv
+scripts/all_comments.csv
+scripts/items.csv
+scripts/items.jsonl
+scripts/sentiment.csv
+scripts/topic_assignments.csv
+scripts/_progress.json
 
 # OS
 .DS_Store
