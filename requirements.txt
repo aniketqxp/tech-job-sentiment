@@ -4,5 +4,6 @@ langdetect
 scikit-learn
 pandas
 matplotlib
+seaborn
 torch
 transformers
