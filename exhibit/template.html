@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Reddit CS-career sentiment: what, how, how well</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e2e2e2;--neg:#c93c3d;--neu:#d4d4d4;--pos:#257de0;--s1:#2a78d6;--s2:#eb6834;--seq:37,125,224}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#383838;--neg:#e35d5e;--neu:#4a4a4a;--pos:#338ced;--s1:#3987e5;--s2:#d95926}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:40px 0 8px;border-top:1px solid var(--line);padding-top:24px}h3{font-size:16px;margin:24px 0 8px}
+p,li{max-width:72ch}.muted,figcaption{color:var(--ink2);font-size:13px}
+a{color:inherit}nav a{margin-right:16px}
+.note{border:1px solid var(--line);border-left:4px solid var(--s2);padding:8px 12px;margin:12px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.tile{border:1px solid var(--line);border-radius:6px;padding:8px 16px;min-width:150px}.tile b{display:block;font-size:24px}
+button{font:inherit;background:none;color:inherit;border:1px solid var(--line);border-radius:4px;padding:4px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2)}.legend i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.cols{display:flex;gap:6px;align-items:flex-end}.col{flex:1;text-align:center;font-size:11px;color:var(--ink2);min-width:0}
+.stack{height:220px;display:flex;flex-direction:column;gap:2px}.stack div{min-height:1px}
+.stack div:focus,td[data-tip]:focus{outline:2px solid var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{border:1px solid var(--line);padding:4px 8px;text-align:right}th:first-child{text-align:left}
+.heat td{min-width:48px}.pair{display:flex;flex-wrap:wrap;gap:24px}
+.cls{display:grid;grid-template-columns:90px 1fr;gap:4px 8px;align-items:center;margin-bottom:12px}
+.hbar{height:14px;border-radius:0 4px 4px 0;margin:1px 0}.track{display:flex;align-items:center;gap:6px;font-size:12px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:4px;font-size:12px;max-width:260px;z-index:2}
+</style>
+</head>
+<body>
+<main>
+<h1>Tone in samples from two computer-science career subreddits, 2024 Q1 to 2026 Q2</h1>
+<p class="muted">Private offline exhibit. Aggregates only: no usernames, IDs or post text. Individual continuation by Aniket Shinde of group coursework by Aniket Shinde and Austine Itua. This page was not part of the submission.</p>
+<nav><a href="#what">What</a><a href="#how">How</a><a href="#well">How well</a></nav>
+<div class="note"><strong>Read first.</strong> These are not quarterly averages and not the labor market. Each point is a snapshot of the <em>first 200 posts of a quarter</em> per subreddit, spanning <span id="span"></span> days, plus up to 20 top-level comments on each. It describes these two communities' collected items only.</div>
+
+<h2 id="what">What</h2>
+<div class="tiles" id="tiles"></div>
+<div class="bar" role="group" aria-label="Community filter" id="filter"></div>
+<h3>Predicted tone by quarter-opening snapshot</h3>
+<div class="legend"><span><i style="background:var(--neg)"></i>negative</span><span><i style="background:var(--neu)"></i>neutral</span><span><i style="background:var(--pos)"></i>positive</span></div>
+<figure style="margin:8px 0"><div class="cols" id="time"></div><figcaption id="timecap"></figcaption></figure>
+<details><summary>Table of counts</summary><div class="scroll" id="timetable"></div></details>
+<h3>Theme share by quarter-opening snapshot</h3>
+<div class="scroll" id="topics"></div>
+<p class="muted" id="topiccap"></p>
+<details><summary>Top words behind each theme</summary><ul id="words"></ul></details>
+
+<h2 id="how">How</h2>
+<ol>
+<li><strong>Collect.</strong> Arctic Shift API, ascending by time, 200 posts per subreddit per quarter.</li>
+<li><strong>Clean.</strong> Remove bot, deleted, duplicate, non-English and token-less items.</li>
+<li><strong>Score.</strong> <code>cardiffnlp/twitter-roberta-base-sentiment-latest</code> (pretrained on tweets, not fine-tuned here). VADER with ±0.05 cutoffs is the baseline.</li>
+<li><strong>Themes.</strong> TF-IDF and NMF with 6 components on items of 5 or more words. Theme names were assigned by hand from top words.</li>
+<li><strong>This page.</strong> Built from saved predictions and labels. No model was loaded and nothing was collected again.</li>
+</ol>
+<h3 id="counts">Why two item counts exist</h3>
+<div id="recon"></div>
+
+<h2 id="well">How well</h2>
+<div class="tiles" id="scores"></div>
+<h3>F1 by class, same labeled items</h3>
+<div class="legend"><span><i style="background:var(--s1)"></i>RoBERTa</span><span><i style="background:var(--s2)"></i>VADER</span></div>
+<div id="classes"></div>
+<h3>Confusion matrices</h3>
+<p class="muted">Rows are the hand label, columns the prediction.</p>
+<div class="bar" role="group" aria-label="Matrix units" id="units"></div>
+<div class="pair" id="matrices"></div>
+<h3>Precision and recall, with denominators</h3>
+<div class="scroll" id="prtable"></div>
+<h3>Limits of this evidence</h3>
+<ul id="limits"></ul>
+<h3>Full-corpus labels: the two models disagree</h3>
+<div class="scroll" id="corpus"></div>
+<p class="muted">Corpus labels are unverified predictions. Only the labeled items above were checked against a person.</p>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const L = ["negative","neutral","positive"], COLOR = ["--neg","--neu","--pos"];
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const pct = (a,b) => b ? (100*a/b).toFixed(1)+"%" : "n/a";
+const sum = a => a.reduce((x,y)=>x+y,0);
+const table = (head, body) => `<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${body.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+let community = "both", units = "count";
+
+function buttons(id, options, current, pick){
+  $(id).innerHTML = options.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===current}">${t}</button>`).join("");
+  $(id).onclick = e => { const b = e.target.closest("button"); if(!b) return; for(const x of $(id).children) x.setAttribute("aria-pressed", x===b); pick(b.dataset.v); };
+}
+const inScope = r => community==="both" || r.subreddit===community;
+
+function drawTime(){
+  const rows = D.windows.map(w => { const g = D.sentiment.filter(r=>r.window===w && inScope(r)); return {w, n:sum(g.map(r=>r.n)), c:L.map(k=>sum(g.map(r=>r[k])))}; });
+  $("time").innerHTML = rows.map(r=>`<div class="col" data-window="${r.w}"><div class="stack">${[2,1,0].map(k=>`<div tabindex="0" style="flex:${r.c[k]} 1 0;background:var(${COLOR[k]})" data-tip="${r.w} ${L[k]}: ${fmt(r.c[k])} of ${fmt(r.n)} (${pct(r.c[k],r.n)})" aria-label="${r.w} ${L[k]} ${r.c[k]} of ${r.n}"></div>`).join("")}</div>${r.w.slice(2,4)}${r.w.slice(4)}<br>${pct(r.c[0],r.n)} neg<br>n=${fmt(r.n)}</div>`).join("");
+  $("timecap").textContent = `Each column is 100% of ${community==="both"?"both subreddits'":"r/"+community} items in that snapshot (total n=${fmt(sum(rows.map(r=>r.n)))}).`;
+  $("timetable").innerHTML = table(["Snapshot",...L,"n"], rows.map(r=>[r.w,...r.c.map(fmt),fmt(r.n)]));
+}
+
+function drawTopics(){
+  const cols = D.windows.map(w => { const g = D.topics.counts.filter(r=>r.window===w && inScope(r)); const c = D.topics.names.map((_,k)=>sum(g.map(r=>r.by_topic[k]))); return {w, c, n:sum(c)}; });
+  const max = Math.max(...cols.flatMap(x=>x.c.map(v=>v/x.n)));
+  $("topics").innerHTML = `<table class="heat"><tr><th>Theme</th>${cols.map(x=>`<th>${x.w.slice(2)}</th>`).join("")}</tr>${D.topics.names.map((name,k)=>`<tr><th>${name}</th>${cols.map(x=>`<td tabindex="0" style="background:rgba(var(--seq),${(0.55*x.c[k]/x.n/max).toFixed(3)})" data-tip="${name}, ${x.w}: ${fmt(x.c[k])} of ${fmt(x.n)}">${Math.round(100*x.c[k]/x.n)}%</td>`).join("")}</tr>`).join("")}<tr><th>n</th>${cols.map(x=>`<td>${fmt(x.n)}</td>`).join("")}</tr></table>`;
+  $("topiccap").textContent = `Themes cover ${fmt(D.topics.n)} of ${fmt(D.items.total)} items (5 or more words). Each item gets its single strongest theme. Theme quality was not measured, and the first theme is a catch-all.`;
+}
+
+function drawMatrices(){
+  $("matrices").innerHTML = [["roberta","RoBERTa"],["vader","VADER"]].map(([key,name])=>{
+    const m = D.metrics[key];
+    return `<div><strong>${name}</strong><table class="heat" id="cm-${key}"><tr><th>hand \\ predicted</th>${L.map(l=>`<th>${l}</th>`).join("")}<th>n</th></tr>${m.matrix.map((row,i)=>{ const n = sum(row); return `<tr><th>${L[i]}</th>${row.map((v,j)=>`<td tabindex="0" style="background:rgba(var(--seq),${(0.6*v/n).toFixed(3)})" data-tip="${name}: ${v} of ${n} hand-${L[i]} items predicted ${L[j]}">${units==="count"?v:pct(v,n)}</td>`).join("")}<td>${n}</td></tr>`; }).join("")}</table></div>`;
+  }).join("");
+}
+
+const M = D.metrics, R = D.reconciliation;
+const days = D.coverage.map(c=>c.days);
+$("span").textContent = `${Math.min(...days)} to ${Math.max(...days)}`;
+$("tiles").innerHTML = [["cleaned items",D.items.total],["posts",D.items.posts],["top-level comments",D.items.comments],["hand-labeled items",D.gold.n]].map(([t,v])=>`<div class="tile"><b>${fmt(v)}</b>${t}</div>`).join("");
+buttons("filter", [["both","Both"],...D.subreddits.map(s=>[s,"r/"+s])], community, v=>{community=v; drawTime(); drawTopics();});
+buttons("units", [["count","Counts"],["share","Row %"]], units, v=>{units=v; drawMatrices();});
+$("words").innerHTML = D.topics.names.map((n,k)=>`<li><strong>${n}:</strong> ${D.topics.words[k].join(", ")}</li>`).join("");
+
+const where = cells => cells.map(c=>`${c.n} r/${c.subreddit} ${c.window} ${c.type}${c.n>1?"s":""}`).join("; ");
+$("recon").innerHTML = table(["Run","Raw rows","Cleaned items"], [["Submitted notebook (used here)",fmt(R.submitted.raw),fmt(R.submitted.clean)],["Earlier script run",fmt(R.earlier.raw),fmt(R.earlier.clean)]]) +
+ `<p>The runs read different raw files. The merged CSVs hold ${R.raw_only_submitted} records that the per-window JSON files lack, and the JSON files hold ${R.raw_only_earlier} that the CSVs lack. After cleaning, ${fmt(R.shared)} items are shared, ${R.only_submitted} appear only in the submitted run and ${R.only_earlier} only in the earlier one: ${fmt(R.shared)} + ${R.only_submitted} = ${fmt(R.submitted.clean)} and ${fmt(R.shared)} + ${R.only_earlier} = ${fmt(R.earlier.clean)}.</p><p class="muted">Submitted only: ${where(R.only_submitted_cells)}. Earlier only: ${where(R.only_earlier_cells)}. Shared items with different cleaned text: ${R.shared_text_differences}; with a different RoBERTa label: ${R.shared_label_differences}. Why the raw files differ was not recorded.</p>`;
+
+$("scores").innerHTML = [["roberta","RoBERTa"],["vader","VADER"]].map(([k,n])=>`<div class="tile"><b>${M[k].macro_f1.toFixed(3)}</b>${n} macro-F1<br><span class="muted">${M[k].correct} of ${M[k].n} correct</span></div>`).join("");
+$("classes").innerHTML = L.map((l,i)=>`<div class="cls"><div>${l}<br><span class="muted">n=${M.roberta.classes[i].support}</span></div><div>${[["roberta","--s1","RoBERTa"],["vader","--s2","VADER"]].map(([k,c,n])=>{const f=M[k].classes[i].f1; return `<div class="track"><div class="hbar" style="width:${(85*f).toFixed(1)}%;background:var(${c})" data-tip="${n} ${l} F1 ${f.toFixed(3)}"></div>${f.toFixed(2)}</div>`;}).join("")}</div></div>`).join("");
+$("prtable").innerHTML = table(["Model and class","Precision","Recall","F1"], ["roberta","vader"].flatMap(k=>M[k].classes.map(c=>[`${k==="vader"?"VADER":"RoBERTa"} ${c.label}`,`${c.precision.toFixed(2)} (${c.hit}/${c.predicted})`,`${c.recall.toFixed(2)} (${c.hit}/${c.support})`,c.f1.toFixed(2)])));
+$("limits").innerHTML = [
+ `${D.gold.n} items, ${D.gold.per_window[0]} per snapshot, not weighted to the corpus. Mix: ${D.gold.cells.map(c=>`${c.n} r/${c.subreddit} ${c.type}s`).join(", ")}.`,
+ `Only ${M.roberta.classes[2].support} items are hand-labeled positive, so positive-class figures move a lot with a few items.`,
+ `How the items were drawn, who labeled them and whether labels were blind to predictions are not recorded. No agreement between labelers is available.`,
+ `The same ${D.gold.n} items were used to choose between the models, so this is not an independent test.`,
+ `Scores say nothing about theme assignments or about change over time.`
+].map(t=>`<li>${t}</li>`).join("");
+$("corpus").innerHTML = table(["Model",...L,"n"], ["roberta","vader"].map(k=>[k==="vader"?"VADER":"RoBERTa",...L.map(l=>pct(D.corpus_labels[k][l],D.items.total)),fmt(D.items.total)]));
+drawTime(); drawTopics(); drawMatrices();
+
+const tip = $("tip");
+function show(el, x, y){ tip.textContent = el.dataset.tip; tip.hidden = false; tip.style.left = Math.max(4,Math.min(x+12, innerWidth-tip.offsetWidth-4))+"px"; tip.style.top = (y+14)+"px"; }
+addEventListener("mousemove", e => { const el = e.target.closest("[data-tip]"); el ? show(el,e.clientX,e.clientY) : tip.hidden = true; });
+addEventListener("focusin", e => { if(e.target.dataset.tip){ const r = e.target.getBoundingClientRect(); show(e.target, r.left, r.bottom); } });
+addEventListener("focusout", () => tip.hidden = true);
+</script>
+</body>
+</html>

@@ -1,0 +1,895 @@
+{
+ "corpus_labels": {
+  "roberta": {
+   "negative": 4861,
+   "neutral": 9018,
+   "positive": 2644
+  },
+  "vader": {
+   "negative": 3597,
+   "neutral": 4077,
+   "positive": 8849
+  }
+ },
+ "coverage": [
+  {
+   "days": 2.3,
+   "first": "2024-01-01",
+   "last": "2024-01-03",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2024Q1"
+  },
+  {
+   "days": 1.7,
+   "first": "2024-04-01",
+   "last": "2024-04-02",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2024Q2"
+  },
+  {
+   "days": 2.2,
+   "first": "2024-07-01",
+   "last": "2024-07-03",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2024Q3"
+  },
+  {
+   "days": 1.2,
+   "first": "2024-10-01",
+   "last": "2024-10-02",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2024Q4"
+  },
+  {
+   "days": 2.1,
+   "first": "2025-01-01",
+   "last": "2025-01-03",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2025Q1"
+  },
+  {
+   "days": 1.5,
+   "first": "2025-04-01",
+   "last": "2025-04-02",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2025Q2"
+  },
+  {
+   "days": 2.2,
+   "first": "2025-07-01",
+   "last": "2025-07-03",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2025Q3"
+  },
+  {
+   "days": 1.7,
+   "first": "2025-10-01",
+   "last": "2025-10-02",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2025Q4"
+  },
+  {
+   "days": 2.7,
+   "first": "2026-01-01",
+   "last": "2026-01-03",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2026Q1"
+  },
+  {
+   "days": 1.5,
+   "first": "2026-04-01",
+   "last": "2026-04-02",
+   "posts": 200,
+   "subreddit": "csMajors",
+   "window": "2026Q2"
+  },
+  {
+   "days": 1.8,
+   "first": "2024-01-01",
+   "last": "2024-01-02",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q1"
+  },
+  {
+   "days": 1.2,
+   "first": "2024-04-01",
+   "last": "2024-04-02",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q2"
+  },
+  {
+   "days": 1.6,
+   "first": "2024-07-01",
+   "last": "2024-07-02",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q3"
+  },
+  {
+   "days": 1.6,
+   "first": "2024-10-01",
+   "last": "2024-10-02",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q4"
+  },
+  {
+   "days": 2.1,
+   "first": "2025-01-01",
+   "last": "2025-01-03",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q1"
+  },
+  {
+   "days": 2.8,
+   "first": "2025-04-01",
+   "last": "2025-04-03",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q2"
+  },
+  {
+   "days": 1.7,
+   "first": "2025-07-01",
+   "last": "2025-07-02",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q3"
+  },
+  {
+   "days": 2.7,
+   "first": "2025-10-01",
+   "last": "2025-10-03",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q4"
+  },
+  {
+   "days": 4.1,
+   "first": "2026-01-01",
+   "last": "2026-01-05",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2026Q1"
+  },
+  {
+   "days": 1.1,
+   "first": "2026-04-01",
+   "last": "2026-04-02",
+   "posts": 200,
+   "subreddit": "cscareerquestions",
+   "window": "2026Q2"
+  }
+ ],
+ "gold": {
+  "cells": [
+   {
+    "n": 38,
+    "subreddit": "csMajors",
+    "type": "comment"
+   },
+   {
+    "n": 22,
+    "subreddit": "csMajors",
+    "type": "post"
+   },
+   {
+    "n": 43,
+    "subreddit": "cscareerquestions",
+    "type": "comment"
+   },
+   {
+    "n": 17,
+    "subreddit": "cscareerquestions",
+    "type": "post"
+   }
+  ],
+  "n": 120,
+  "per_window": [
+   12,
+   12,
+   12,
+   12,
+   12,
+   12,
+   12,
+   12,
+   12,
+   12
+  ]
+ },
+ "input_sha256": {
+  "data/processed/items.csv": "59f32bc28fc669c0c7eb36f4784a77bf19858d8477894b0577f21c9d32532734",
+  "data/processed/sentiment.csv": "2585e44d2f535edcd308c6d419cbff1509395470c6c9bdaf3d749a8f698100eb",
+  "scripts/all_comments.csv": "32b477a2cfb4a9ef8ef0bf1f381acfc6ba4915d700b7cfe87aad9d43e6c2fedd",
+  "scripts/all_posts.csv": "81ccc0f354dfefd6316f2466d243d62a6d8afbd88c655852d81b67a5357c4c33",
+  "scripts/gold_labels.json": "4b9afcd3bcc897fa16255af9758b4cb647a9862a08d3f2c5ab5f10e30f46f497",
+  "scripts/items.csv": "1917cabe7b8b4a0287f1c9cbc37abd6ecdb94036be2963d1eae1c0f1d447b75a",
+  "scripts/project_Shinde_Itua.ipynb": "6c8128c1f25f9c42b95a152dc4ddba5bc8e121494a283d40c096e3da9c9310d6",
+  "scripts/sentiment.csv": "36ec475c2df8b04935f148e4e34fe976e279a1baf90a601142020a039a00eb7e",
+  "scripts/topic_assignments.csv": "e427cc42b287df1a73848cf9f978b00466cfbe7c2cb60efaed8961cdef462047"
+ },
+ "items": {
+  "comments": 12721,
+  "posts": 3802,
+  "total": 16523
+ },
+ "metrics": {
+  "roberta": {
+   "classes": [
+    {
+     "f1": 0.7837837837837838,
+     "hit": 29,
+     "label": "negative",
+     "precision": 0.7435897435897436,
+     "predicted": 39,
+     "recall": 0.8285714285714286,
+     "support": 35
+    },
+    {
+     "f1": 0.8153846153846154,
+     "hit": 53,
+     "label": "neutral",
+     "precision": 0.8412698412698413,
+     "predicted": 63,
+     "recall": 0.7910447761194029,
+     "support": 67
+    },
+    {
+     "f1": 0.6111111111111112,
+     "hit": 11,
+     "label": "positive",
+     "precision": 0.6111111111111112,
+     "predicted": 18,
+     "recall": 0.6111111111111112,
+     "support": 18
+    }
+   ],
+   "correct": 93,
+   "macro_f1": 0.7367598367598367,
+   "matrix": [
+    [
+     29,
+     6,
+     0
+    ],
+    [
+     7,
+     53,
+     7
+    ],
+    [
+     3,
+     4,
+     11
+    ]
+   ],
+   "n": 120
+  },
+  "vader": {
+   "classes": [
+    {
+     "f1": 0.5714285714285714,
+     "hit": 18,
+     "label": "negative",
+     "precision": 0.6428571428571429,
+     "predicted": 28,
+     "recall": 0.5142857142857142,
+     "support": 35
+    },
+    {
+     "f1": 0.3373493975903614,
+     "hit": 14,
+     "label": "neutral",
+     "precision": 0.875,
+     "predicted": 16,
+     "recall": 0.208955223880597,
+     "support": 67
+    },
+    {
+     "f1": 0.3404255319148936,
+     "hit": 16,
+     "label": "positive",
+     "precision": 0.21052631578947367,
+     "predicted": 76,
+     "recall": 0.8888888888888888,
+     "support": 18
+    }
+   ],
+   "correct": 48,
+   "macro_f1": 0.41640116697794216,
+   "matrix": [
+    [
+     18,
+     2,
+     15
+    ],
+    [
+     8,
+     14,
+     45
+    ],
+    [
+     2,
+     0,
+     16
+    ]
+   ],
+   "n": 120
+  }
+ },
+ "reconciliation": {
+  "earlier": {
+   "clean": 16509,
+   "raw": 19149
+  },
+  "only_earlier": 1,
+  "only_earlier_cells": [
+   {
+    "n": 1,
+    "subreddit": "cscareerquestions",
+    "type": "comment",
+    "window": "2025Q1"
+   }
+  ],
+  "only_submitted": 15,
+  "only_submitted_cells": [
+   {
+    "n": 11,
+    "subreddit": "csMajors",
+    "type": "comment",
+    "window": "2025Q2"
+   },
+   {
+    "n": 3,
+    "subreddit": "csMajors",
+    "type": "comment",
+    "window": "2026Q1"
+   },
+   {
+    "n": 1,
+    "subreddit": "cscareerquestions",
+    "type": "comment",
+    "window": "2025Q4"
+   }
+  ],
+  "raw_only_earlier": 1,
+  "raw_only_submitted": 17,
+  "shared": 16508,
+  "shared_label_differences": 1,
+  "shared_text_differences": 0,
+  "submitted": {
+   "clean": 16523,
+   "raw": 19165
+  }
+ },
+ "sentiment": [
+  {
+   "n": 793,
+   "negative": 201,
+   "neutral": 478,
+   "positive": 114,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q1"
+  },
+  {
+   "n": 731,
+   "negative": 220,
+   "neutral": 412,
+   "positive": 99,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q2"
+  },
+  {
+   "n": 779,
+   "negative": 220,
+   "neutral": 461,
+   "positive": 98,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q3"
+  },
+  {
+   "n": 780,
+   "negative": 219,
+   "neutral": 435,
+   "positive": 126,
+   "subreddit": "cscareerquestions",
+   "window": "2024Q4"
+  },
+  {
+   "n": 829,
+   "negative": 284,
+   "neutral": 415,
+   "positive": 130,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q1"
+  },
+  {
+   "n": 1237,
+   "negative": 444,
+   "neutral": 623,
+   "positive": 170,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q2"
+  },
+  {
+   "n": 743,
+   "negative": 252,
+   "neutral": 407,
+   "positive": 84,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q3"
+  },
+  {
+   "n": 1204,
+   "negative": 373,
+   "neutral": 605,
+   "positive": 226,
+   "subreddit": "cscareerquestions",
+   "window": "2025Q4"
+  },
+  {
+   "n": 1195,
+   "negative": 382,
+   "neutral": 668,
+   "positive": 145,
+   "subreddit": "cscareerquestions",
+   "window": "2026Q1"
+  },
+  {
+   "n": 625,
+   "negative": 207,
+   "neutral": 351,
+   "positive": 67,
+   "subreddit": "cscareerquestions",
+   "window": "2026Q2"
+  },
+  {
+   "n": 778,
+   "negative": 159,
+   "neutral": 441,
+   "positive": 178,
+   "subreddit": "csMajors",
+   "window": "2024Q1"
+  },
+  {
+   "n": 770,
+   "negative": 208,
+   "neutral": 407,
+   "positive": 155,
+   "subreddit": "csMajors",
+   "window": "2024Q2"
+  },
+  {
+   "n": 900,
+   "negative": 254,
+   "neutral": 506,
+   "positive": 140,
+   "subreddit": "csMajors",
+   "window": "2024Q3"
+  },
+  {
+   "n": 698,
+   "negative": 187,
+   "neutral": 401,
+   "positive": 110,
+   "subreddit": "csMajors",
+   "window": "2024Q4"
+  },
+  {
+   "n": 861,
+   "negative": 249,
+   "neutral": 455,
+   "positive": 157,
+   "subreddit": "csMajors",
+   "window": "2025Q1"
+  },
+  {
+   "n": 747,
+   "negative": 261,
+   "neutral": 350,
+   "positive": 136,
+   "subreddit": "csMajors",
+   "window": "2025Q2"
+  },
+  {
+   "n": 801,
+   "negative": 219,
+   "neutral": 460,
+   "positive": 122,
+   "subreddit": "csMajors",
+   "window": "2025Q3"
+  },
+  {
+   "n": 706,
+   "negative": 173,
+   "neutral": 411,
+   "positive": 122,
+   "subreddit": "csMajors",
+   "window": "2025Q4"
+  },
+  {
+   "n": 668,
+   "negative": 174,
+   "neutral": 371,
+   "positive": 123,
+   "subreddit": "csMajors",
+   "window": "2026Q1"
+  },
+  {
+   "n": 678,
+   "negative": 175,
+   "neutral": 361,
+   "positive": 142,
+   "subreddit": "csMajors",
+   "window": "2026Q2"
+  }
+ ],
+ "subreddits": [
+  "cscareerquestions",
+  "csMajors"
+ ],
+ "topics": {
+  "counts": [
+   {
+    "by_topic": [
+     310,
+     49,
+     64,
+     108,
+     98,
+     129
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2024Q1"
+   },
+   {
+    "by_topic": [
+     305,
+     46,
+     63,
+     94,
+     75,
+     91
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2024Q2"
+   },
+   {
+    "by_topic": [
+     308,
+     59,
+     44,
+     129,
+     66,
+     115
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2024Q3"
+   },
+   {
+    "by_topic": [
+     358,
+     71,
+     30,
+     96,
+     79,
+     101
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2024Q4"
+   },
+   {
+    "by_topic": [
+     352,
+     51,
+     51,
+     116,
+     73,
+     136
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2025Q1"
+   },
+   {
+    "by_topic": [
+     603,
+     63,
+     43,
+     179,
+     105,
+     179
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2025Q2"
+   },
+   {
+    "by_topic": [
+     336,
+     60,
+     28,
+     104,
+     84,
+     100
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2025Q3"
+   },
+   {
+    "by_topic": [
+     592,
+     106,
+     44,
+     150,
+     101,
+     142
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2025Q4"
+   },
+   {
+    "by_topic": [
+     528,
+     85,
+     64,
+     144,
+     100,
+     228
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2026Q1"
+   },
+   {
+    "by_topic": [
+     260,
+     30,
+     24,
+     84,
+     72,
+     115
+    ],
+    "subreddit": "cscareerquestions",
+    "window": "2026Q2"
+   },
+   {
+    "by_topic": [
+     200,
+     119,
+     62,
+     40,
+     210,
+     52
+    ],
+    "subreddit": "csMajors",
+    "window": "2024Q1"
+   },
+   {
+    "by_topic": [
+     201,
+     118,
+     107,
+     59,
+     153,
+     52
+    ],
+    "subreddit": "csMajors",
+    "window": "2024Q2"
+   },
+   {
+    "by_topic": [
+     305,
+     107,
+     83,
+     71,
+     155,
+     86
+    ],
+    "subreddit": "csMajors",
+    "window": "2024Q3"
+   },
+   {
+    "by_topic": [
+     161,
+     177,
+     54,
+     52,
+     144,
+     34
+    ],
+    "subreddit": "csMajors",
+    "window": "2024Q4"
+   },
+   {
+    "by_topic": [
+     292,
+     105,
+     72,
+     61,
+     165,
+     73
+    ],
+    "subreddit": "csMajors",
+    "window": "2025Q1"
+   },
+   {
+    "by_topic": [
+     218,
+     99,
+     80,
+     46,
+     136,
+     94
+    ],
+    "subreddit": "csMajors",
+    "window": "2025Q2"
+   },
+   {
+    "by_topic": [
+     265,
+     92,
+     78,
+     69,
+     111,
+     118
+    ],
+    "subreddit": "csMajors",
+    "window": "2025Q3"
+   },
+   {
+    "by_topic": [
+     183,
+     224,
+     37,
+     31,
+     125,
+     53
+    ],
+    "subreddit": "csMajors",
+    "window": "2025Q4"
+   },
+   {
+    "by_topic": [
+     247,
+     99,
+     28,
+     28,
+     161,
+     48
+    ],
+    "subreddit": "csMajors",
+    "window": "2026Q1"
+   },
+   {
+    "by_topic": [
+     180,
+     135,
+     56,
+     32,
+     153,
+     53
+    ],
+    "subreddit": "csMajors",
+    "window": "2026Q2"
+   }
+  ],
+  "n": 15269,
+  "names": [
+   "General discussion / venting",
+   "Interview process & prep",
+   "Choosing a CS degree/major",
+   "Job market conditions & layoffs",
+   "Internship search & scarcity",
+   "AI / tech engineering roles"
+  ],
+  "words": [
+   [
+    "just",
+    "work",
+    "don",
+    "like",
+    "people",
+    "time",
+    "want",
+    "good",
+    "know",
+    "company",
+    "really",
+    "make"
+   ],
+   [
+    "interview",
+    "did",
+    "questions",
+    "oa",
+    "got",
+    "interviews",
+    "round",
+    "technical",
+    "recruiter",
+    "process",
+    "leetcode",
+    "final"
+   ],
+   [
+    "cs",
+    "degree",
+    "school",
+    "major",
+    "math",
+    "masters",
+    "college",
+    "majors",
+    "want",
+    "career",
+    "program",
+    "going"
+   ],
+   [
+    "job",
+    "market",
+    "years",
+    "jobs",
+    "looking",
+    "getting",
+    "current",
+    "months",
+    "search",
+    "new",
+    "experience",
+    "laid"
+   ],
+   [
+    "internship",
+    "offer",
+    "resume",
+    "summer",
+    "grad",
+    "got",
+    "new",
+    "swe",
+    "year",
+    "internships",
+    "experience",
+    "time"
+   ],
+   [
+    "software",
+    "ai",
+    "engineering",
+    "engineer",
+    "science",
+    "computer",
+    "data",
+    "ml",
+    "development",
+    "role",
+    "roles",
+    "code"
+   ]
+  ]
+ },
+ "windows": [
+  "2024Q1",
+  "2024Q2",
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4",
+  "2026Q1",
+  "2026Q2"
+ ]
+}
