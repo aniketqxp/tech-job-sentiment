@@ -23,3 +23,7 @@ scripts/_progress.json
 # OS
 .DS_Store
 Thumbs.db
+
+# This computer only
+.claude/settings.local.json
+node_modules/
