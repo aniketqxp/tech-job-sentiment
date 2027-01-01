@@ -9,9 +9,9 @@ A course project measuring how people on Reddit talk about the computer science 
 
 ## Where things live
 
-- Current version: the private repo `aniketqxp/tech-job-sentiment`. Every task starts from it and ends in it.
+- Current version: this public repo. Every task starts from it, and finished work goes straight into it.
 - Publishing: the site is on Vercel. Pushing does not publish it (`git.deploymentEnabled` in `vercel.json`). Publishing is done from the folder with `vercel --prod`, only when the owner asks.
-- Old unsorted changes: branches named `leftovers/<date>` in the private repo.
+- Old unsorted changes: kept privately by the owner, not in this repo.
 - Data: The scraped Reddit posts and comments, and files made from them, stay on this computer (`data/` and the ignored files in `scripts/`). They are not shared, following the project's ethics section.
 
 ## Decisions
