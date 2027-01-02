@@ -101,6 +101,73 @@ class Selection(unittest.TestCase):
         self.assertIsNone(s.weighted_share([], [], self.edges, "marker"))
 
 
+class Contracts(unittest.TestCase):
+    def setUp(self):
+        self.edges = [0, 5, 10]
+        self.frame = [rec("a", 1, True), rec("b", 8, False)]
+
+    def test_window_and_bin_edges_require_integers(self):
+        for args in ((0.5, 10), (0, 10.5), (True, 10), (0, False)):
+            with self.assertRaises(ValueError):
+                s.prepare([], *args)
+            with self.assertRaises(ValueError):
+                s.bin_edges(*args, 2)
+        for bad_n in (2.5, True, False, -1):
+            with self.assertRaises(ValueError):
+                s.bin_edges(0, 10, bad_n)
+
+    def test_prepare_conflicts_compare_full_record(self):
+        rows = [rec("a", 1, True), rec("a", 1, False), rec("b", 2, True)]
+        frame, counts = s.prepare(rows, 0, 10)
+        self.assertEqual([r["id"] for r in frame], ["b"])
+        self.assertEqual(counts["conflicting_ids"], 1)
+        self.assertEqual(counts["conflicting_rows"], 2)
+
+    def test_allocate_and_opening_reject_non_integer_or_negative(self):
+        for bad_k in (1.5, -1, True, False, "2"):
+            with self.assertRaises(ValueError):
+                s.allocate([2, 2], bad_k, 0)
+            with self.assertRaises(ValueError):
+                s.opening_sample(self.frame, bad_k)
+        for bad_sizes in ([0.5, 0], [0, 1.5], [-5, 2], [True, 2], [2, "1"]):
+            with self.assertRaises(ValueError):
+                s.allocate(bad_sizes, 1, 0)
+
+    def test_split_bins_validates_edges_order_and_range(self):
+        for bad_edges in ([], [5], [10, 5], [0, 5, 5, 10], [0.0, 5.0, 10.0], [0, True, 10]):
+            with self.assertRaises(ValueError):
+                s.split_bins([], bad_edges)
+        with self.assertRaises(ValueError):
+            s.split_bins([rec("b", 8), rec("a", 2)], self.edges)
+        for bad_ts in (-1, 10, 11):
+            with self.assertRaises(ValueError):
+                s.split_bins([rec("x", bad_ts)], self.edges)
+        for bad_row in ("not-a-dict", rec("", 1), rec("x", 1.5), rec("x", True)):
+            with self.assertRaises(ValueError):
+                s.split_bins([bad_row], self.edges)
+
+    def test_coverage_and_weighted_share_enforce_membership(self):
+        external = [rec("ext", 20, True)]
+        duplicate = [self.frame[0], self.frame[0]]
+        mismatched_ts = [rec("a", 2, True)]
+        dup_frame = [rec("a", 1, True), rec("a", 2, False)]
+
+        for bad_chosen in (external, duplicate, mismatched_ts):
+            with self.assertRaises(ValueError):
+                s.coverage(self.frame, bad_chosen, self.edges, 1)
+            with self.assertRaises(ValueError):
+                s.weighted_share(self.frame, bad_chosen, self.edges, "marker")
+
+        with self.assertRaises(ValueError):
+            s.coverage(dup_frame, [dup_frame[0]], self.edges, 1)
+        with self.assertRaises(ValueError):
+            s.weighted_share(dup_frame, [dup_frame[0]], self.edges, "marker")
+
+        for bad_sparse in (-1, 1.5, True, False):
+            with self.assertRaises(ValueError):
+                s.coverage(self.frame, self.frame[:1], self.edges, bad_sparse)
+
+
 class Report(unittest.TestCase):
     def test_known_answer_and_contrast(self):
         d = report.scenario(report.DRIFT)

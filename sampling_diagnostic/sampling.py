@@ -31,14 +31,66 @@ def _iso(ts):
     return dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _is_int(value):
+    return type(value) is int
+
+
+def _validate_window(start, end):
+    if not (_is_int(start) and _is_int(end)):
+        raise ValueError("start and end must be integers")
+    if end <= start:
+        raise ValueError("end must be after start")
+
+
+def _validate_edges(edges):
+    if not isinstance(edges, (list, tuple)) or len(edges) < 2:
+        raise ValueError("edges must be a sequence of at least two integers")
+    if any(not _is_int(e) for e in edges):
+        raise ValueError("edges must contain only integers")
+    if any(b <= a for a, b in zip(edges, edges[1:])):
+        raise ValueError("edges must be strictly increasing")
+
+
+def _validate_record_keys(record):
+    if not isinstance(record, dict):
+        raise ValueError("records must be dicts")
+    rid, ts = record.get("id"), record.get("created_utc")
+    if not (isinstance(rid, str) and rid and _is_int(ts)):
+        raise ValueError("each record must have a non-empty string id and an integer created_utc")
+    return rid, ts
+
+
+def _validate_chosen(frame, chosen, edges):
+    """Validate frame and edges, and require chosen to be a duplicate-free subset of frame."""
+    bins = split_bins(frame, edges)
+    frame_by_id = {}
+    for r in frame:
+        rid = r["id"]
+        if rid in frame_by_id:
+            raise ValueError("frame contains duplicate record ids")
+        frame_by_id[rid] = r
+    picked = set()
+    matched = []
+    for r in chosen:
+        rid, ts = _validate_record_keys(r)
+        if rid in picked:
+            raise ValueError("chosen contains duplicate record ids")
+        if rid not in frame_by_id or frame_by_id[rid]["created_utc"] != ts:
+            raise ValueError("chosen contains a record not in frame")
+        picked.add(rid)
+        matched.append(frame_by_id[rid])
+    return bins, picked, matched
+
+
 def prepare(records, start, end):
     """Return (frame, counts). The frame is valid, unique, in [start, end), in time order.
 
     Identical repeats of an id collapse to one. An id whose repeats disagree is
     dropped entirely, so the result does not depend on which copy came first.
+    Selection reads only id and created_utc, whereas conflict detection compares
+    the full JSON-serialized record.
     """
-    if end <= start:
-        raise ValueError("end must be after start")
+    _validate_window(start, end)
     versions = collections.defaultdict(collections.Counter)
     invalid = 0
     for r in records:
@@ -76,16 +128,25 @@ def prepare(records, start, end):
 
 def bin_edges(start, end, n_bins):
     """n_bins half-open bins whose widths differ by at most one second."""
-    if not 1 <= n_bins <= end - start:
-        raise ValueError("n_bins must be between 1 and the window length in seconds")
+    _validate_window(start, end)
+    if not (_is_int(n_bins) and 1 <= n_bins <= end - start):
+        raise ValueError("n_bins must be an integer between 1 and the window length in seconds")
     return [start + (end - start) * i // n_bins for i in range(n_bins + 1)]
 
 
 def split_bins(frame, edges):
+    _validate_edges(edges)
     bins = [[] for _ in edges[1:]]
     i = 0
+    prev_ts = None
     for r in frame:  # frame is in time order
-        while r["created_utc"] >= edges[i + 1]:
+        _, ts = _validate_record_keys(r)
+        if prev_ts is not None and ts < prev_ts:
+            raise ValueError("frame must be sorted by created_utc")
+        if not edges[0] <= ts < edges[-1]:
+            raise ValueError("record created_utc is outside [edges[0], edges[-1])")
+        prev_ts = ts
+        while ts >= edges[i + 1]:
             i += 1
         bins[i].append(r)
     return bins
@@ -93,7 +154,9 @@ def split_bins(frame, edges):
 
 def opening_sample(frame, k):
     """The first k records by time: the rule the course collector applied to posts."""
-    return frame[:max(k, 0)]
+    if not _is_int(k) or k < 0:
+        raise ValueError("k must be a non-negative integer")
+    return frame[:k]
 
 
 def allocate(sizes, k, seed):
@@ -102,9 +165,14 @@ def allocate(sizes, k, seed):
     The turn order is a seeded hash, so a budget smaller than the number of bins
     does not fall back to the earliest ones.
     """
+    sizes = list(sizes)
+    if any(not _is_int(n) or n < 0 for n in sizes):
+        raise ValueError("sizes must contain only non-negative integers")
+    if not _is_int(k) or k < 0:
+        raise ValueError("k must be a non-negative integer")
     quotas = [0] * len(sizes)
     order = sorted(range(len(sizes)), key=lambda i: _rank(seed, "bin", i))
-    left = min(max(k, 0), sum(sizes))
+    left = min(k, sum(sizes))
     while left:
         for i in order:
             if left and quotas[i] < sizes[i]:
@@ -124,9 +192,11 @@ def stratified_sample(frame, edges, k, seed):
 
 def coverage(frame, chosen, edges, sparse_below):
     """Per-bin and overall coverage of a selection drawn from the frame."""
-    picked = {r["id"] for r in chosen}
+    if not _is_int(sparse_below) or sparse_below < 0:
+        raise ValueError("sparse_below must be a non-negative integer")
+    split, picked, matched = _validate_chosen(frame, chosen, edges)
     bins = []
-    for i, members in enumerate(split_bins(frame, edges)):
+    for i, members in enumerate(split):
         n = len(members)
         bins.append({
             "bin": i,
@@ -138,9 +208,9 @@ def coverage(frame, chosen, edges, sparse_below):
         })
     populated = [b for b in bins if b["available"]]
     reached = sum(b["available"] for b in populated if b["selected"])
-    times = [r["created_utc"] for r in chosen]
+    times = [r["created_utc"] for r in matched]
     return {
-        "selected": len(chosen),
+        "selected": len(matched),
         "bins": bins,
         "empty_bins": sum(b["status"] == "empty" for b in bins),
         "sparse_bins": sum(b["status"] == "sparse" for b in bins),
@@ -162,9 +232,9 @@ def weighted_share(frame, chosen, edges, field):
 
     Bins with nothing selected are left out; check frame_share_in_reached_bins.
     """
-    picked = {r["id"] for r in chosen}
+    split, picked, _ = _validate_chosen(frame, chosen, edges)
     total = weight = 0
-    for members in split_bins(frame, edges):
+    for members in split:
         hit = [r for r in members if r["id"] in picked]
         if hit:
             total += len(members) * share(hit, field)
